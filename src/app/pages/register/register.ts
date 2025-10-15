@@ -28,7 +28,7 @@ export class Register {
       confirmPassword: ['', Validators.required],
     }, { validators: this.passwordMatchValidator });
   }
-
+//custom validator
   passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.get('password')?.value;
     const confirmPassword = control.get('confirmPassword')?.value;
@@ -38,7 +38,6 @@ export class Register {
     if (this.registerForm.valid) {
       console.log(this.registerForm.value);
     }
-    console.log('Register Data:', this.registerForm.value);
     alert('Register success');
   }
 }
